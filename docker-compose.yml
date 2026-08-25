@@ -1,0 +1,26 @@
+version: '3'
+services:
+  mariadb:
+    image: mariadb
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=<GX7o*EA89
+      - MYSQL_DATABASE=bookdb
+      - MYSQL_USER=Paul
+      - MYSQL_PASSWORD=<GX7o*EA89
+  web:
+    build:
+      context: ./
+      target: runner
+    volumes:
+      - .:/app
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      
+    depends_on:
+      - mariadb
