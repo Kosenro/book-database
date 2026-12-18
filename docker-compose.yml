@@ -5,11 +5,12 @@ services:
     restart: always
     ports:
       - "3306:3306"
+    # Valeurs lues dans .env (ignoré par git) : voir .env.example.
     environment:
-      - MYSQL_ROOT_PASSWORD=<GX7o*EA89
-      - MYSQL_DATABASE=bookdb
-      - MYSQL_USER=Paul
-      - MYSQL_PASSWORD=<GX7o*EA89
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:?à définir dans .env}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-bookdb}
+      - MYSQL_USER=${MYSQL_USER:-bookdb}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:?à définir dans .env}
   web:
     build:
       context: ./
